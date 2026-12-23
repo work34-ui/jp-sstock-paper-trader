@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>日本株 AI仮想運用｜50,000円テスト</title>
+<style>
+:root{color-scheme:light;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;background:#f5f7fa;color:#172436}
+*{box-sizing:border-box}body{margin:0}.wrap{max-width:1100px;margin:auto;padding:20px 16px 60px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+h1{font-size:21px;margin:0}h2{font-size:16px;margin:0 0 14px}.sub,.small{font-size:12px;color:#66788c}.tag{font-size:12px;background:#e9f3ef;color:#146b51;border-radius:999px;padding:7px 12px}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.metric,.panel{background:white;border:1px solid #e4e9ef;border-radius:12px;padding:18px}
+.label{font-size:12px;color:#6c7888}.big{font-size:25px;font-weight:700;letter-spacing:-.7px;margin-top:6px;font-variant-numeric:tabular-nums}.detail{font-size:12px;margin-top:7px;color:#677789}
+.positive{color:#128260}.negative{color:#cb4650}.section{margin-top:14px}.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:13px}th{text-align:left;color:#6a798a;font-size:11px;font-weight:500;background:#f8fafc}th,td{padding:11px 9px;border-bottom:1px solid #ebeff4}td.num{text-align:right;font-variant-numeric:tabular-nums}th.num{text-align:right}.scroll{overflow-x:auto}.muted{color:#8894a3;font-size:13px;padding:14px 0}
+.report{line-height:1.7;font-size:13px}.report h3{font-size:12px;margin:12px 0 3px;color:#6a798a}.report p{margin:0}.pill{font-size:11px;background:#f2f5f8;padding:4px 7px;border-radius:6px}
+svg{display:block;width:100%;height:150px}a{color:#1674b7}footer{font-size:12px;line-height:1.8;color:#758395;margin-top:20px}
+@media(max-width:800px){.metrics{grid-template-columns:repeat(2,1fr)}.row{grid-template-columns:1fr}.metric{padding:15px}.big{font-size:23px}header{align-items:flex-start}}
+</style></head><body><div class="wrap">
+<header><div><h1>日本株 AIペーパートレード</h1><div class="sub">S株想定 ・ 初期資金 ¥50,000 ・ 週次ルールベース ・ <span id="stamp">更新前</span></div></div><span class="tag">実注文なし / 仮想運用</span></header>
+<div class="metrics">
+<div class="metric"><div class="label">総資産</div><div class="big" id="equity">—</div><div class="detail" id="valuation-date">価格未取得</div></div>
+<div class="metric"><div class="label">初期資金比 損益</div><div class="big" id="pnl">—</div><div class="detail" id="return">—</div></div>
+<div class="metric"><div class="label">現金残高</div><div class="big" id="cash">—</div><div class="detail" id="power">買付余力 —</div></div>
+<div class="metric"><div class="label">年利換算 / 目標5%</div><div class="big" id="annual">—</div><div class="detail" id="annual-status">運用開始直後は算出しません</div></div>
+</div>
+<div class="row section"><section class="panel"><h2>資産推移</h2><div id="chart"><p class="muted">株価データを蓄積後に表示します。</p></div></section>
+<section class="panel"><h2>運用状況</h2><div class="metrics" style="grid-template-columns:1fr 1fr"><div><div class="label">保有銘柄</div><div class="big" id="held">0</div></div><div><div class="label">確定売買損益</div><div class="big" id="realized">¥0</div></div><div><div class="label">評価損益</div><div class="big" id="unrealized">¥0</div></div><div><div class="label">未約定注文</div><div class="big" id="pending-count">0</div></div></div></section></div>
+<section class="panel section"><h2>保有銘柄</h2><div class="scroll"><table><thead><tr><th>コード / 銘柄</th><th class="num">S株数</th><th class="num">平均取得</th><th class="num">現在値</th><th class="num">評価額</th><th class="num">評価損益</th></tr></thead><tbody id="holdings"><tr><td colspan="6" class="muted">全額現金で待機中です。</td></tr></tbody></table></div></section>
+<section class="panel section"><h2>未約定の仮想注文</h2><div class="scroll"><table><thead><tr><th>判定日</th><th>売買</th><th>銘柄</th><th class="num">S株数</th><th>判断理由</th></tr></thead><tbody id="orders"></tbody></table></div></section>
+<section class="panel section"><h2>売買履歴 <button type="button" id="csv" style="float:right">CSV出力</button></h2><div class="scroll"><table><thead><tr><th>仮想約定日時 JST</th><th>売買</th><th>銘柄</th><th class="num">S株数</th><th class="num">約定単価</th><th class="num">約定金額</th><th>売買判断理由</th></tr></thead><tbody id="trades"></tbody></table></div></section>
+<section class="panel section"><h2>週次レポート</h2><div id="reports" class="report"></div></section>
+<section class="panel section" id="alerts-box" hidden><h2>リスク・運用アラート</h2><div id="alerts" class="report"></div></section>
+<footer>本ページはシミュレーションです。証券会社へのログイン・発注はありません。株価は非公式データ提供元に依存し、仮想約定は翌取引日の始値を後から取得して記録します。実際のS株約定とは一致しない場合があります。配当・株主優待・税・スリッページは反映しません。年率換算は参考値です。公開データのみで構成し、個人の実資産は扱いません。</footer>
+</div>
+<script>
+const JPY=new Intl.NumberFormat('ja-JP',{style:'currency',currency:'JPY',maximumFractionDigits:2});
+const num=n=>JPY.format(Number(n||0));
+const el=id=>document.getElementById(id);
+const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function color(node,value){node.classList.toggle('positive',value>0);node.classList.toggle('negative',value<0)}
+function rowEmpty(columns,msg){return '<tr><td class="muted" colspan="'+columns+'">'+safe(msg)+'</td></tr>'}
+function draw(s){
+ const positions=Object.entries(s.positions||{}), trades=s.trades||[],orders=s.pending||[];
+ let holdingsValue=0,unrealized=0;
+ for(const [code,p] of positions){let price=Number(s.quotes?.[code]?.close??p.cost_total/p.shares);holdingsValue+=price*p.shares;unrealized+=price*p.shares-p.cost_total}
+ const total=Number(s.cash)+holdingsValue,pnl=total-s.initial_cash,rate=pnl/s.initial_cash;
+ el('equity').textContent=num(total);el('pnl').textContent=(pnl>0?'+':'')+num(pnl);color(el('pnl'),pnl);
+ el('return').textContent=(rate>=0?'+':'')+(rate*100).toFixed(2)+'%';color(el('return'),rate);
+ el('cash').textContent=num(s.cash);
+ const reserved=orders.filter(o=>o.side==='BUY').reduce((n,o)=>n+o.shares*o.reserve_unit,0);
+ el('power').textContent='買付余力 '+num(Math.max(0,s.cash-reserved))+'（予約 '+num(reserved)+'）';
+ let elapsed=(new Date((s.last_price_date||s.started)+'T00:00:00+09:00')-new Date(s.started+'T00:00:00+09:00'))/86400000;
+ if(elapsed>=7&&total>0){const annual=Math.pow(total/s.initial_cash,365/elapsed)-1;el('annual').textContent=(annual>=0?'+':'')+(annual*100).toFixed(2)+'%';color(el('annual'),annual);el('annual-status').textContent='参考値 / 目標 +5%';}
+ else {el('annual').textContent='—';el('annual-status').textContent='7日経過後に参考値を表示'}
+ el('stamp').textContent=s.last_run?'最終処理 '+s.last_run.replace('T',' ').slice(0,16):'初期状態';
+ el('valuation-date').textContent=s.last_price_date?'評価基準日 '+s.last_price_date:'価格未取得（初期残高）';
+ el('held').textContent=positions.length+'銘柄';el('realized').textContent=num(s.realized_pnl);el('unrealized').textContent=num(unrealized);el('pending-count').textContent=orders.length;
+ el('holdings').innerHTML=positions.map(([code,p])=>{const price=Number(s.quotes?.[code]?.close??p.cost_total/p.shares),gain=price*p.shares-p.cost_total;return '<tr><td>'+safe(code)+' '+safe(p.name)+'</td><td class="num">'+p.shares+'</td><td class="num">'+num(p.cost_total/p.shares)+'</td><td class="num">'+num(price)+'</td><td class="num">'+num(price*p.shares)+'</td><td class="num '+(gain>=0?'positive':'negative')+'">'+num(gain)+'</td></tr>'}).join('')||rowEmpty(6,'現在は保有銘柄がありません。');
+ el('orders').innerHTML=orders.map(o=>'<tr><td>'+safe(o.decision_date)+'</td><td>'+safe(o.side)+'</td><td>'+safe(o.code)+' '+safe(s.positions?.[o.code]?.name||'')+'</td><td class="num">'+o.shares+'</td><td>'+safe(o.reason)+'</td></tr>').join('')||rowEmpty(5,'予約注文なし');
+ el('trades').innerHTML=[...trades].reverse().map(t=>'<tr><td>'+safe(t.timestamp.replace('T',' ').slice(0,16))+'</td><td>'+safe(t.side)+'</td><td>'+safe(t.code)+' '+safe(t.name)+'</td><td class="num">'+t.shares+'</td><td class="num">'+num(t.price)+'</td><td class="num">'+num(t.notional)+'</td><td>'+safe(t.reason)+'</td></tr>').join('')||rowEmpty(7,'仮想約定はありません。');
+ el('reports').innerHTML=[...(s.reports||[])].reverse().slice(0,8).map(r=>'<article><span class="pill">'+safe(r.date)+'</span><h3>今週の振り返り</h3><p>'+safe(r.summary)+'</p><h3>来週の方針</h3><p>'+safe(r.next)+'</p><h3>リスクメモ</h3><p>'+safe(r.risk)+'</p><hr style="border:0;border-top:1px solid #edf0f4;margin:18px 0"></article>').join('');
+ el('alerts-box').hidden=!s.alerts?.length;el('alerts').textContent=(s.alerts||[]).slice(-12).join(' / ');
+ const snapshots=s.snapshots||[];if(snapshots.length>1){
+ const values=snapshots.map(x=>x.total),min=Math.min(...values),max=Math.max(...values),spread=Math.max(1,max-min),W=700,H=130;
+ const coords=values.map((v,i)=>[(i/(values.length-1))*(W-8)+4,H-7-(v-min)/spread*(H-16)]);
+ const path=coords.map(([x,y],i)=>(i?'L':'M')+x.toFixed(1)+','+y.toFixed(1)).join(' ');
+ el('chart').innerHTML='<svg role="img" aria-label="総資産の推移" viewBox="0 0 700 130" preserveAspectRatio="none"><path d="'+path+'" stroke="#1876b9" stroke-width="2.6" fill="none" vector-effect="non-scaling-stroke"/></svg><div class="small">'+safe(snapshots[0].date)+' 〜 '+safe(snapshots[snapshots.length-1].date)+'</div>';
+ }
+ el('csv').onclick=()=>{
+ const fields=['timestamp','side','code','name','shares','price','notional','reason'];
+ const lines=[fields.join(','),...trades.map(t=>fields.map(k=>'"'+String(t[k]??'').replace(/"/g,'""')+'"').join(','))];
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF'+lines.join('\n')],{type:'text/csv;charset=utf-8'}));a.download='paper_trades.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+ };
+}
+fetch('./state.json?ts='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('データHTTP '+r.status);return r.json()}).then(draw).catch(e=>{el('stamp').textContent='データ読込エラー';el('reports').textContent='ダッシュボードのデータを取得できません。再読み込みしてください。詳細: '+e.message;});
+</script></body></html>
