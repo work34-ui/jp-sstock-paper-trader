@@ -18,14 +18,48 @@
   "snapshots": [
     {
       "date": "2026-12-23",
-      "total": 50000
+      "total": 50000.0,
+      "cash": 50000
     }
   ],
-  "quotes": {},
-  "last_price_date": null,
+  "quotes": {
+    "4063": {
+      "close": 5513.0,
+      "date": "2026-12-23"
+    },
+    "6501": {
+      "close": 5789.0,
+      "date": "2026-12-23"
+    },
+    "6758": {
+      "close": 4262.0,
+      "date": "2026-12-23"
+    },
+    "7203": {
+      "close": 3595.0,
+      "date": "2026-12-23"
+    },
+    "7974": {
+      "close": 9222.0,
+      "date": "2026-12-23"
+    },
+    "8058": {
+      "close": 5107.0,
+      "date": "2026-12-23"
+    },
+    "8306": {
+      "close": 3030.0,
+      "date": "2026-12-23"
+    },
+    "9432": {
+      "close": 179.1,
+      "date": "2026-12-23"
+    }
+  },
+  "last_price_date": "2026-12-23",
   "last_review": null,
-  "last_processed": null,
-  "last_run": null,
+  "last_processed": "2026-12-23",
+  "last_run": "2026-12-23T18:02:21+09:00",
   "alerts": [],
   "corporate_actions": []
 }
