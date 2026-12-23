@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "started": "2026-12-23",
+  "initial_cash": 50000,
+  "cash": 50000,
+  "realized_pnl": 0,
+  "positions": {},
+  "pending": [],
+  "trades": [],
+  "reports": [
+    {
+      "date": "2026-12-23",
+      "summary": "仮想運用開始。現金50,000円・保有株なし。",
+      "next": "初回金曜の終値で銘柄を選び、翌営業日の始値で仮想約定を判定します。",
+      "risk": "収益は保証されません。価格未取得の場合は売買しません。"
+    }
+  ],
+  "snapshots": [
+    {
+      "date": "2026-12-23",
+      "total": 50000
+    }
+  ],
+  "quotes": {},
+  "last_price_date": null,
+  "last_review": null,
+  "last_processed": null,
+  "last_run": null,
+  "alerts": [],
+  "corporate_actions": []
+}
