@@ -1,0 +1,58 @@
+name: JP Stock Paper Trader (NO REAL ORDERS)
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 10 * * 1-5'
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: jp-paper-ledger
+  cancel-in-progress: false
+
+jobs:
+  update-and-publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install quote adapter
+        run: python -m pip install -r requirements.txt
+      - name: Test accounting rules
+        run: python app.py --test
+      - name: Fetch public quotes, settle PAPER orders, refresh dashboard
+        id: update
+        continue-on-error: true
+        run: python app.py
+      - name: Save simulated ledger and published data
+        if: steps.update.outcome == 'success'
+        run: |
+          git config user.name "paper-trade-bot"
+          git config user.email "paper-trade-bot@users.noreply.github.com"
+          git add data/state.json docs/state.json
+          if ! git diff --cached --quiet; then
+            git commit -m "paper: update end-of-day virtual ledger"
+            git push
+          fi
+      - name: Explain market data failure
+        if: steps.update.outcome != 'success'
+        run: |
+          echo "Market-data retrieval or simulation did not complete. Existing ledger preserved and no orders placed." >> "$GITHUB_STEP_SUMMARY"
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+      - name: Upload static dashboard
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+      - name: Deploy dashboard
+        uses: actions/deploy-pages@v4
+        id: deployment
