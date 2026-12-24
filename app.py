@@ -216,7 +216,7 @@ def review(state, config, series, day):
         "summary": "総資産 " + format(current_nav, ",.0f") + "円。直近約1週間の増減 " +
                    format(delta, "+,.0f") + "円。選定: " + names +
                    "。仮想注文予約 " + str(len(pending)) + "件。",
-        "next": "次の取引日の始値を取得後に仮想約定。翌週金曜日に再評価。",
+        "next": "次の取引日の始値を取得後に仮想約定。翌週木曜日に再評価。",
         "risk": "最大3銘柄・1銘柄30%目安・株数99以下。非公式株価、株式分割、寄付きギャップに注意。"})
     state["reports"] = state["reports"][-100:]
     state["last_review"] = week_id
@@ -244,8 +244,8 @@ def update(state, config, series, today):
     state["quotes"] = {code: {"close": bars[-1]["close"], "date": latest}
                        for code, bars in series.items()}
     state["last_price_date"] = latest
-    # Only review after the same day's completed Friday close.
-    if today.weekday() == 4 and latest == today.isoformat() and not state["pending"]:
+    # Review after Thursday close; Friday opening prices are recorded after the fact.
+    if today.weekday() == 3 and latest == today.isoformat() and not state["pending"]:
         review(state, config, series, latest)
     snapshot = {"date": latest, "total": nav(state), "cash": state["cash"]}
     state["snapshots"] = [s for s in state["snapshots"] if s["date"] != latest]
