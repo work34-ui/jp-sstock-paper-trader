@@ -2,36 +2,58 @@
   "version": 1,
   "started": "2026-12-23",
   "initial_cash": 50000,
-  "cash": 50000,
+  "cash": 8812.0,
   "realized_pnl": 0,
-  "positions": {},
-  "pending": [
-    {
-      "code": "6501",
-      "side": "BUY",
+  "positions": {
+    "6501": {
+      "name": "日立製作所",
       "shares": 2,
-      "decision_date": "2026-12-24",
-      "reserve_unit": 6758.55,
+      "cost_total": 11794.0
+    },
+    "9432": {
+      "name": "NTT",
+      "shares": 83,
+      "cost_total": 15106.0
+    },
+    "7203": {
+      "name": "トヨタ自動車",
+      "shares": 4,
+      "cost_total": 14288.0
+    }
+  },
+  "pending": [],
+  "trades": [
+    {
+      "timestamp": "2026-12-25T09:00:00+09:00",
+      "side": "BUY",
+      "code": "6501",
+      "name": "日立製作所",
+      "shares": 2,
+      "price": 5897.0,
+      "notional": 11794.0,
       "reason": "20日騰落率 +17.3%、日次変動率 2.7%、20/60日移動平均上"
     },
     {
-      "code": "9432",
+      "timestamp": "2026-12-25T09:00:00+09:00",
       "side": "BUY",
+      "code": "9432",
+      "name": "NTT",
       "shares": 83,
-      "decision_date": "2026-12-24",
-      "reserve_unit": 207.69,
+      "price": 182.0,
+      "notional": 15106.0,
       "reason": "20日騰落率 +6.7%、日次変動率 0.9%、20/60日移動平均上"
     },
     {
-      "code": "7203",
+      "timestamp": "2026-12-25T09:00:00+09:00",
       "side": "BUY",
+      "code": "7203",
+      "name": "トヨタ自動車",
       "shares": 4,
-      "decision_date": "2026-12-24",
-      "reserve_unit": 4083.65,
+      "price": 3572.0,
+      "notional": 14288.0,
       "reason": "20日騰落率 +5.2%、日次変動率 1.7%、20/60日移動平均上"
     }
   ],
-  "trades": [],
   "reports": [
     {
       "date": "2026-12-23",
@@ -57,46 +79,51 @@
       "date": "2026-12-24",
       "total": 50000.0,
       "cash": 50000
+    },
+    {
+      "date": "2026-12-25",
+      "total": 49913.5,
+      "cash": 8812.0
     }
   ],
   "quotes": {
     "4063": {
-      "close": 5512.0,
-      "date": "2026-12-24"
+      "close": 5483.0,
+      "date": "2026-12-25"
     },
     "6501": {
-      "close": 5877.0,
-      "date": "2026-12-24"
+      "close": 5897.0,
+      "date": "2026-12-25"
     },
     "6758": {
-      "close": 4262.0,
-      "date": "2026-12-24"
+      "close": 4261.0,
+      "date": "2026-12-25"
     },
     "7203": {
-      "close": 3551.0,
-      "date": "2026-12-24"
+      "close": 3540.0,
+      "date": "2026-12-25"
     },
     "7974": {
-      "close": 9330.0,
-      "date": "2026-12-24"
+      "close": 9452.0,
+      "date": "2026-12-25"
     },
     "8058": {
-      "close": 5055.0,
-      "date": "2026-12-24"
+      "close": 5050.0,
+      "date": "2026-12-25"
     },
     "8306": {
-      "close": 3061.0,
-      "date": "2026-12-24"
+      "close": 3040.0,
+      "date": "2026-12-25"
     },
     "9432": {
-      "close": 180.6,
-      "date": "2026-12-24"
+      "close": 182.5,
+      "date": "2026-12-25"
     }
   },
-  "last_price_date": "2026-12-24",
+  "last_price_date": "2026-12-25",
   "last_review": "2026-W52",
-  "last_processed": "2026-12-24",
-  "last_run": "2026-12-24T19:59:42+09:00",
+  "last_processed": "2026-12-25",
+  "last_run": "2026-12-25T19:55:33+09:00",
   "alerts": [],
   "corporate_actions": []
 }
